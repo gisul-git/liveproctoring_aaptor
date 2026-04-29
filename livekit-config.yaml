@@ -1,0 +1,32 @@
+# LiveKit Production Configuration
+port: 7880
+
+rtc:
+  # UDP ports for WebRTC traffic
+  port_range_start: 50000
+  port_range_end: 60000
+  # TCP fallback port
+  tcp_port: 7881
+  # Set to false for local Docker, true for cloud deployments
+  use_external_ip: false
+
+# API keys for authentication
+keys:
+  devkey: secret
+
+# Logging configuration
+logging:
+  level: info
+  pion_level: warn
+  json: false
+
+# Room defaults
+room:
+  auto_create: true
+  empty_timeout: 300
+  departure_timeout: 20
+  max_participants: 0
+  enabled_codecs:
+    - mime: audio/opus
+    - mime: video/vp8
+    - mime: video/h264

@@ -1,0 +1,18 @@
+services:
+  livekit:
+    image: livekit-server:local
+    container_name: livekit-local
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "50000-50100:50000-50100/udp"
+    volumes:
+      - ./livekit-local.yaml:/livekit-local.yaml
+    command: --config /livekit-local.yaml --bind 0.0.0.0
+    restart: unless-stopped
+    networks:
+      - livekit-network
+
+networks:
+  livekit-network:
+    driver: bridge
